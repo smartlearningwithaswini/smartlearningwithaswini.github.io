@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Learning Zone | Smart Learning World</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #e0f2fe, #f5f3ff, #ecfdf5);
+  color: #183153;
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(120deg, #102a56, #2563eb, #6639b5);
+  color: white;
+  text-align: center;
+  padding: 40px 15px;
+  border-radius: 0 0 35px 35px;
+}
+
+header h1 {
+  font-size: clamp(24px, 4vw, 42px);
+  margin: 10px 0;
+}
+
+.brand {
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.author {
+  color: #fde68a;
+  font-size: 19px;
+  margin: 8px;
+}
+
+.subtitle {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.grade {
+  display: inline-block;
+  background: #ffffff25;
+  border-radius: 25px;
+  padding: 10px 24px;
+  margin-top: 12px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.intro {
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.intro h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 8px 25px #17315315;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px #17315325;
+}
+
+.poster {
+  border-top: 7px solid #16a34a;
+}
+
+.advertisement {
+  border-top: 7px solid #f59e0b;
+}
+
+.notice {
+  border-top: 7px solid #8b5cf6;
+}
+
+.symbol {
+  font-size: 65px;
+}
+
+.card h2 {
+  font-size: 25px;
+}
+
+.card p {
+  line-height: 1.7;
+  color: #475569;
+}
+
+.features {
+  background: #f1f5f9;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.start {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.poster .start {
+  background: #15803d;
+}
+
+.advertisement .start {
+  background: #b45309;
+}
+
+.notice .start {
+  background: #7c3aed;
+}
+
+.exam {
+  margin-top: 30px;
+  background: linear-gradient(120deg, #1e3a8a, #6d28d9);
+  color: white;
+  padding: 30px;
+  border-radius: 24px;
+  text-align: center;
+}
+
+.exam .start {
+  background: white;
+  color: #4338ca;
+}
+
+.home {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.home a {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+#message {
+  text-align: center;
+  color: #4338ca;
+  font-weight: bold;
+  padding: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">SMART LEARNING WORLD</div>
+  <div class="author">with Aswini</div>
+
+  <h1>📚 English Learning Zone</h1>
+
+  <div class="subtitle">
+    Read • Think • Explore • Create
+  </div>
+
+  <div class="grade">
+    Grade IV – English
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h2>Discourse Writing</h2>
+
+    <p>
+      Welcome, young learners!<br>
+      Explore beautiful models, answer interesting
+      questions and become confident writers.
+    </p>
+  </section>
+
+  <section class="cards">
+
+    <article class="card poster">
+      <div class="symbol">🎨</div>
+
+      <h2>Poster Making</h2>
+
+      <p>
+        Express powerful ideas through beautiful
+        pictures, meaningful sentences and catchy slogans.
+      </p>
+
+      <div class="features">
+        Observe the Models<br>
+        Read and Answer<br>
+        Create Your Own Poster
+      </div>
+
+      <button class="start"
+        onclick="openActivity('poster.html', 'Poster Making')">
+        Let's Explore →
+      </button>
+    </article>
+
+    <article class="card advertisement">
+      <div class="symbol">📢</div>
+
+      <h2>Advertisement</h2>
+
+      <p>
+        Discover attractive advertisements,
+        exciting offers and creative taglines.
+      </p>
+
+      <div class="features">
+        Explore Advertisements<br>
+        Learn Attractive Expressions<br>
+        Design Your Own Advertisement
+      </div>
+
+      <button class="start"
+        onclick="openActivity('advertisement.html', 'Advertisement')">
+        Let's Explore →
+      </button>
+    </article>
+
+    <article class="card notice">
+      <div class="symbol">📝</div>
+
+      <h2>Notice Writing</h2>
+
+      <p>
+        Learn how to share important information
+        clearly and effectively.
+      </p>
+
+      <div class="features">
+        Read Model Notices<br>
+        Find Important Details<br>
+        Prepare Your Own Notice
+      </div>
+
+      <button class="start"
+        onclick="openActivity('notice.html', 'Notice Writing')">
+        Let's Explore →
+      </button>
+    </article>
+
+  </section>
+
+  <section class="exam">
+    <div style="font-size:50px">🏆</div>
+
+    <h2>Exam Practice Zone</h2>
+
+    <p>
+      Practise, improve and get ready
+      for your English examination!
+    </p>
+
+    <button class="start"
+      onclick="openActivity('exam.html', 'Exam Practice')">
+      Start Practice →
+    </button>
+  </section>
+
+  <div id="message" role="status"></div>
+
+  <div class="home">
+    <a href="../index.html">
+      🏠 Back to Main Homepage
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  Smart Learning World with Aswini<br>
+  Learn with Joy • Grow with Confidence
+</footer>
+
+<script>
+const readyPages = [];
+
+function openActivity(page, name) {
+  if (readyPages.includes(page)) {
+    window.location.href = page;
+  } else {
+    document.getElementById("message").textContent =
+      name + " – Activities coming soon!";
+  }
+}
+</script>
+
+</body>
+</html>
