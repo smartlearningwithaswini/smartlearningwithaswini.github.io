@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster Making | Smart Learning World</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f0f7f5;
+ color:#183153;
+ line-height:1.7;
+}
+header{
+ background:linear-gradient(120deg,#064e3b,#059669,#0e7490);
+ color:white;
+ padding:30px 15px;
+ text-align:center;
+ border-radius:0 0 30px 30px;
+}
+header h1{margin:8px;font-size:32px}
+header p{margin:5px}
+.brand{color:#fde68a;font-weight:bold}
+main{max-width:950px;margin:auto;padding:18px}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ justify-content:center;
+ margin:20px 0;
+}
+button,.btn{
+ border:0;
+ border-radius:12px;
+ padding:12px 18px;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ background:#047857;
+ color:white;
+ text-decoration:none;
+}
+button:hover,.btn:hover{filter:brightness(.93)}
+button:focus-visible,a:focus-visible{
+ outline:3px solid #f59e0b;
+ outline-offset:3px;
+}
+nav button{background:#e0eee8;color:#065f46}
+nav button.active{background:#047857;color:white}
+.panel{
+ background:white;
+ padding:clamp(16px,4vw,32px);
+ border-radius:22px;
+ box-shadow:0 6px 25px #18315312;
+}
+.activity{color:#047857;font-weight:bold}
+h2{line-height:1.3}
+.situation{
+ background:#eff6ff;
+ border-left:5px solid #2563eb;
+ padding:20px;
+ border-radius:12px;
+ font-size:18px;
+}
+.poster{
+ text-align:center;
+ border:4px solid var(--accent);
+ background:var(--paper);
+ color:var(--accent);
+ border-radius:18px;
+ padding:25px 15px;
+ margin:25px auto;
+ max-width:650px;
+ overflow:hidden;
+}
+.poster h2{
+ font-size:clamp(26px,5vw,42px);
+ margin:12px 0;
+}
+.poster h3{
+ font-size:clamp(20px,4vw,30px);
+ line-height:1.3;
+}
+.poster p{
+ color:#243b46;
+ font-size:18px;
+ margin:8px 0;
+}
+.poster svg{
+ width:100%;
+ max-width:470px;
+ height:auto;
+}
+.date{
+ display:inline-block;
+ border-radius:30px;
+ padding:8px 18px;
+ background:var(--accent);
+ color:white;
+ font-weight:bold;
+}
+.question{
+ border:1px solid #dce8e3;
+ border-radius:14px;
+ padding:16px;
+ margin:15px 0;
+}
+textarea{
+ width:100%;
+ min-height:75px;
+ padding:12px;
+ font:inherit;
+ border:1px solid #a8c4b9;
+ border-radius:10px;
+ resize:vertical;
+ margin:10px 0;
+}
+.hint{background:#b45309}
+.model{background:#2563eb}
+.feedback{
+ margin-top:12px;
+ padding:12px;
+ border-radius:10px;
+ background:#eff6ff;
+}
+.feedback:empty{display:none}
+.controls{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:25px;
+}
+.progress{
+ height:10px;
+ background:#dbe7e1;
+ border-radius:20px;
+ overflow:hidden;
+}
+#bar{
+ height:100%;
+ background:#10b981;
+ transition:width .3s;
+}
+.checklist label{
+ display:block;
+ padding:12px;
+ border-bottom:1px solid #e0e7e4;
+}
+.checklist input{
+ width:20px;
+ height:20px;
+ margin-right:8px;
+ accent-color:#047857;
+}
+footer{
+ text-align:center;
+ color:#64748b;
+ padding:25px;
+}
+@media(max-width:500px){
+ button{padding:10px 13px}
+ header h1{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">
+ SMART LEARNING WORLD with Aswini
+ </div>
+ <h1>🎨 Poster Making</h1>
+ <p>Grade IV – English</p>
+ <p>Observe • Read • Think • Create</p>
+</header>
+
+<main>
+
+<a class="btn" href="index.html">
+ ← English Learning Zone
+</a>
+
+<nav id="navigation"></nav>
+
+<p id="progressText"></p>
+<div class="progress">
+ <div id="bar"></div>
+</div>
+
+<br>
+
+<section class="panel" id="content"></section>
+
+</main>
+
+<footer>
+ Smart Learning World with Aswini<br>
+ Learn with Joy • Grow with Confidence
+</footer>
+
+<script>
+
+const waterArt = `
+<svg viewBox="0 0 500 300"
+xmlns="http://www.w3.org/2000/svg"
+role="img" aria-label="A water drop protecting the Earth">
+<rect width="500" height="300" rx="25" fill="#dff5ff"/>
+<circle cx="420" cy="55" r="30" fill="#fde68a"/>
+<path d="M250 15 C220 75 125 145 125 195
+C125 330 375 330 375 195
+C375 145 280 75 250 15Z"
+fill="#38bdf8" stroke="#0369a1" stroke-width="5"/>
+<circle cx="250" cy="185" r="77" fill="#0284c7"/>
+<path d="M180 160 L210 115 250 130 265 160
+235 190 200 185Z" fill="#86efac"/>
+<path d="M270 190 L320 160 325 210
+290 250 265 230Z" fill="#4ade80"/>
+<path d="M0 260 Q80 220 150 260
+T300 260 T500 260 V300 H0Z" fill="#7dd3fc"/>
+<circle cx="85" cy="100" r="12" fill="#fff"/>
+<circle cx="405" cy="130" r="16" fill="#fff"/>
+</svg>`;
+
+const treeArt = `
+<svg viewBox="0 0 500 300"
+xmlns="http://www.w3.org/2000/svg"
+role="img" aria-label="Children planting a sapling">
+<rect width="500" height="300" rx="25" fill="#dff7ff"/>
+<circle cx="420" cy="55" r="32" fill="#facc15"/>
+<path d="M0 205 Q130 150 250 210
+T500 195 V300 H0Z" fill="#86c96b"/>
+<path d="M0 245 Q130 210 250 245
+T500 235 V300 H0Z" fill="#4c9d53"/>
+<ellipse cx="250" cy="260" rx="65" ry="17" fill="#8b5e3c"/>
+<path d="M250 255 Q240 185 250 110"
+stroke="#347a37" stroke-width="9" fill="none"/>
+<path d="M250 170 Q185 110 165 155
+Q190 200 250 170Z" fill="#15803d"/>
+<path d="M250 135 Q300 65 335 115
+Q310 165 250 135Z" fill="#22c55e"/>
+<circle cx="100" cy="130" r="29" fill="#c98c5c"/>
+<path d="M72 127 Q75 80 128 110 L130 128Z"
+fill="#34251e"/>
+<rect x="73" y="158" width="55" height="70"
+rx="18" fill="#f59e0b"/>
+<path d="M120 170 L180 210"
+stroke="#c98c5c" stroke-width="15" stroke-linecap="round"/>
+<path d="M85 222 L70 270 M115 222 L140 270"
+stroke="#254b75" stroke-width="17" stroke-linecap="round"/>
+<circle cx="400" cy="135" r="29" fill="#b77c51"/>
+<path d="M370 130 Q370 85 430 110 L430 130Z"
+fill="#30231d"/>
+<rect x="373" y="163" width="55" height="65"
+rx="18" fill="#a855f7"/>
+<path d="M380 175 L325 215"
+stroke="#b77c51" stroke-width="15" stroke-linecap="round"/>
+<path d="M385 222 L365 270 M415 222 L435 270"
+stroke="#254b75" stroke-width="17" stroke-linecap="round"/>
+</svg>`;
+
+const bookArt = `
+<svg viewBox="0 0 500 300"
+xmlns="http://www.w3.org/2000/svg"
+role="img" aria-label="An open book filled with imagination">
+<rect width="500" height="300" rx="25" fill="#ede9fe"/>
+<path d="M80 160 A170 140 0 0 1 420 160"
+fill="none" stroke="#f87171" stroke-width="12"/>
+<path d="M95 160 A155 125 0 0 1 405 160"
+fill="none" stroke="#fbbf24" stroke-width="12"/>
+<path d="M110 160 A140 110 0 0 1 390 160"
+fill="none" stroke="#60a5fa" stroke-width="12"/>
+<rect x="215" y="75" width="70" height="100" fill="#a78bfa"/>
+<rect x="180" y="105" width="40" height="70" fill="#c084fc"/>
+<rect x="280" y="105" width="40" height="70" fill="#c084fc"/>
+<path d="M205 75 L250 30 295 75Z" fill="#7c3aed"/>
+<path d="M175 105 L200 70 225 105Z" fill="#7c3aed"/>
+<path d="M275 105 L300 70 325 105Z" fill="#7c3aed"/>
+<path d="M230 175 V135 Q250 110 270 135 V175Z" fill="#fff"/>
+<path d="M40 180 Q155 145 250 205
+Q345 145 460 180 V265
+Q345 240 250 285 Q155 240 40 265Z" fill="#7c3aed"/>
+<path d="M50 165 Q155 145 250 195 V270
+Q155 220 50 245Z" fill="#fffdf0"/>
+<path d="M450 165 Q345 145 250 195 V270
+Q345 220 450 245Z" fill="#fffdf0"/>
+<g stroke="#c4b5fd" stroke-width="4" fill="none">
+<path d="M80 190 Q165 180 225 215"/>
+<path d="M80 210 Q165 200 225 235"/>
+<path d="M275 215 Q335 180 420 190"/>
+<path d="M275 235 Q335 200 420 210"/>
+</g>
+<g fill="#f59e0b">
+<path d="M65 35 L72 52 90 60 72 67 65 85 58 67 40 60 58 52Z"/>
+<path d="M420 30 L427 47 445 55 427 62 420 80 413 62 395 55 413 47Z"/>
+</g>
+</svg>`;
+
+const lessons = [
+
+{
+ name:"Water Day",
+ title:"World Water Day",
+ situation:"World Water Day is celebrated on 22 March every year. The members of the nature club of your school have decided to spread awareness about the importance of water. They prepared a poster to encourage people to save water.",
+ date:"WORLD WATER DAY • MARCH 22",
+ heading:"SAVE WATER, SAVE LIFE!",
+ art:waterArt,
+ accent:"#0369a1",
+ paper:"#edfaff",
+ lines:[
+ "Water is a precious gift of nature.",
+ "Every living being needs water to survive.",
+ "Save water today for a better tomorrow."
+ ],
+ slogan:"EVERY DROP MATTERS!",
+ club:"Nature Club",
+ questions:[
+ ["When is World Water Day celebrated?",
+ "Look at the date on the poster.",
+ "World Water Day is celebrated on 22 March."],
+ ["What is the poster about?",
+ "Read the main heading.",
+ "The poster is about saving water."],
+ ["Why is water important?",
+ "Think about living beings.",
+ "Every living being needs water to survive."],
+ ["Write any two slogans from the poster.",
+ "Look at the large, bold sentences.",
+ "Save Water, Save Life! Every Drop Matters!"],
+ ["Who prepared the poster?",
+ "Read the name at the bottom.",
+ "The nature club prepared the poster."],
+ ["Suggest another suitable slogan.",
+ "Use the words water and future.",
+ "Save Water, Secure Our Future!"]
+ ]
+},
+
+{
+ name:"Environment Day",
+ title:"World Environment Day",
+ situation:"Your school celebrates World Environment Day on 5 June. All the children bring saplings to school and plant them on the school premises. The nature club prepares a poster to encourage everyone to plant and protect trees.",
+ date:"WORLD ENVIRONMENT DAY • JUNE 5",
+ heading:"GO GREEN, KEEP IT CLEAN!",
+ art:treeArt,
+ accent:"#166534",
+ paper:"#f0fdf4",
+ lines:[
+ "Trees give us fresh air, shade and shelter.",
+ "A greener Earth is a healthier Earth.",
+ "Plant more trees and protect our beautiful planet."
+ ],
+ slogan:"PLANT TODAY, PROTECT TOMORROW!",
+ club:"Nature Club",
+ questions:[
+ ["When is World Environment Day celebrated?",
+ "Look at the date.",
+ "World Environment Day is celebrated on 5 June."],
+ ["What did the children bring to school?",
+ "Read the situation again.",
+ "The children brought saplings to school."],
+ ["What is the main message of the poster?",
+ "Think about planting and protecting trees.",
+ "We should plant more trees and protect the environment."],
+ ["How are trees useful to us?",
+ "Read the first sentence in the poster.",
+ "Trees give us fresh air, shade and shelter."],
+ ["Write the slogans given in the poster.",
+ "Look at the heading and the final slogan.",
+ "Go Green, Keep It Clean! Plant Today, Protect Tomorrow!"],
+ ["What can you do to protect the environment?",
+ "Think about your daily activities.",
+ "I can plant trees, save water and keep my surroundings clean."]
+ ]
+},
+
+{
+ name:"Reading Day",
+ title:"Reading Day",
+ situation:"Your school celebrates Reading Day on 19 June. The members of the literary club organise various reading activities. They want all the children to develop a love for books. They prepare an attractive poster to promote reading.",
+ date:"READING DAY • JUNE 19",
+ heading:"READ, DREAM AND DISCOVER!",
+ art:bookArt,
+ accent:"#6d28d9",
+ paper:"#faf5ff",
+ lines:[
+ "Books take us to wonderful new worlds.",
+ "Reading helps us gain knowledge and develop our imagination.",
+ "Make reading a part of your everyday life."
+ ],
+ slogan:"TODAY A READER, TOMORROW A LEADER!",
+ club:"Literary Club",
+ questions:[
+ ["When is Reading Day celebrated?",
+ "Look at the date on the poster.",
+ "Reading Day is celebrated on 19 June."],
+ ["Which club prepared the poster?",
+ "Read the name at the bottom.",
+ "The literary club prepared the poster."],
+ ["What are the benefits of reading?",
+ "Read the second sentence.",
+ "Reading helps us gain knowledge and develop our imagination."],
+ ["What habit does the poster encourage?",
+ "Think about everyday reading.",
+ "The poster encourages the habit of reading every day."],
+ ["Which slogan do you like the most?",
+ "Choose your favourite slogan.",
+ "Example: Read, Dream and Discover!"],
+ ["Write a new slogan to promote reading.",
+ "Use words such as books, knowledge and dreams.",
+ "Open a Book, Discover a World!"]
+ ]
+}
+
+];
+
+let current=0;
+const drafts={};
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  alert("Read Aloud is not supported by this browser.");
+  return;
+ }
+ speechSynthesis.cancel();
+ const voice=new SpeechSynthesisUtterance(text);
+ voice.lang="en-GB";
+ voice.rate=0.85;
+ speechSynthesis.speak(voice);
+}
+
+function saveAnswer(i,value){
+ drafts[current+"-"+i]=value;
+}
+
+function showHint(i){
+ const f=document.getElementById("feedback"+i);
+ f.textContent="💡 Hint: "+lessons[current].questions[i][1];
+}
+
+function showModel(i){
+ const f=document.getElementById("feedback"+i);
+ const answer=document.getElementById("answer"+i).value.trim();
+
+ if(!answer){
+  f.textContent="Try writing your own answer first. Use the hint if you need help.";
+  return;
+ }
+
+ f.textContent="🌟 Model answer: "+
+ lessons[current].questions[i][2]+
+ " Compare it with your answer. Other suitable answers are also acceptable.";
+}
+
+function showPage(n){
+
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+
+ current=n;
+
+ document.getElementById("navigation").innerHTML=
+ ["Water Day","Environment Day","Reading Day","Create Your Own"]
+ .map((name,i)=>`
+ <button class="${i===n?"active":""}"
+ onclick="showPage(${i})">${name}</button>
+ `).join("");
+
+ document.getElementById("progressText").textContent=
+ "Activity "+(n+1)+" of 4";
+
+ document.getElementById("bar").style.width=
+ ((n+1)/4*100)+"%";
+
+ const content=document.getElementById("content");
+
+ if(n===3){
+  content.innerHTML=`
+  <div class="activity">ACTIVITY 04</div>
+  <h2>✏️ Create Your Own Poster</h2>
+
+  <div class="situation">
+  <h3>Task 1 – World Food Day</h3>
+  World Food Day is observed on 16 October every year.
+  The children of your school noticed that some students
+  waste food during the lunch break. They decided to
+  spread awareness about the importance of food and
+  the need to avoid food wastage.
+  <p><b>Prepare an attractive poster against food wastage
+  in your notebook. Include a suitable picture,
+  meaningful sentences and a catchy slogan.</b></p>
+  </div>
+
+  <br>
+
+  <div class="situation">
+  <h3>Task 2 – Protect Our Rivers</h3>
+  The members of the nature club noticed that people
+  were throwing plastic waste into a nearby river.
+  They decided to conduct an awareness campaign to
+  protect the river from pollution.
+  <p><b>Prepare a suitable poster to spread awareness
+  about water pollution in your notebook.</b></p>
+  </div>
+
+  <h2>💡 Slogan Writing Tips</h2>
+  <p>Save ______, Save ______!</p>
+  <p>Say No to ______!</p>
+  <p>______ Today, ______ Tomorrow!</p>
+  <p>Every ______ Matters!</p>
+
+  <h2>✅ Self-assessment</h2>
+  <p>After completing your poster, check your work.</p>
+
+  <div class="checklist">
+  <label><input type="checkbox" onchange="checkProgress()">
+  I have written a suitable heading.</label>
+  <label><input type="checkbox" onchange="checkProgress()">
+  I have drawn a relevant picture.</label>
+  <label><input type="checkbox" onchange="checkProgress()">
+  I have written an attractive slogan.</label>
+  <label><input type="checkbox" onchange="checkProgress()">
+  I have included meaningful sentences.</label>
+  <label><input type="checkbox" onchange="checkProgress()">
+  I have checked my spelling.</label>
+  <label><input type="checkbox" onchange="checkProgress()">
+  My poster is neat and attractive.</label>
+  </div>
+
+  <p id="checkResult" role="status"></p>
+
+  <div class="controls">
+  <button onclick="showPage(2)">← Previous</button>
+  <a class="btn" href="index.html">Finish Activity 🏆</a>
+  </div>`;
+  window.scrollTo(0,0);
+  return;
+ }
+
+ const d=lessons[n];
+
+ content.innerHTML=`
+ <div class="activity">ACTIVITY 0${n+1}</div>
+ <h2>${d.title}</h2>
+
+ <div class="situation">
+ ${d.situation}
+ <p><b>Look at the poster and read it carefully.</b></p>
+ <button onclick="speak(lessons[current].situation)">
+ 🔊 Read the Situation
+ </button>
+ </div>
+
+ <div class="poster"
+ style="--accent:${d.accent};--paper:${d.paper}">
+ <div class="date">${d.date}</div>
+ <h2>${d.heading}</h2>
+ ${d.art}
+ ${d.lines.map(line=>"<p>"+line+"</p>").join("")}
+ <h3>${d.slogan}</h3>
+ <b>${d.club}</b>
+ </div>
+
+ <button onclick="readPoster()">🔊 Read the Poster</button>
+
+ <h2>📝 Read and Answer</h2>
+ <p>Write your answers in complete sentences.
+ You may also write them in your notebook.</p>
+
+ ${d.questions.map((q,i)=>`
+ <div class="question">
+ <b>${i+1}. ${q[0]}</b>
+ <textarea id="answer${i}"
+ aria-label="Answer to question ${i+1}"
+ placeholder="Write your answer here..."
+ oninput="saveAnswer(${i},this.value)"></textarea>
+ <button class="hint" onclick="showHint(${i})">
+ 💡 Hint</button>
+ <button class="model" onclick="showModel(${i})">
+ Check with Model Answer</button>
+ <div class="feedback" id="feedback${i}"
+ role="status"></div>
+ </div>
+ `).join("")}
+
+ <div class="controls">
+ ${n>0?`<button onclick="showPage(${n-1})">
+ ← Previous</button>`:""}
+ <button onclick="showPage(${n+1})">
+ ${n===2?"Create Your Own Poster":"Next Activity"} →
+ </button>
+ </div>`;
+
+ d.questions.forEach((q,i)=>{
+ document.getElementById("answer"+i).value=
+ drafts[n+"-"+i]||"";
+ });
+
+ window.scrollTo(0,0);
+}
+
+function readPoster(){
+ const d=lessons[current];
+ speak([d.date,d.heading,...d.lines,d.slogan,d.club].join(". "));
+}
+
+function checkProgress(){
+ const total=document.querySelectorAll(
+ ".checklist input:checked").length;
+ document.getElementById("checkResult").textContent=
+ total===6?
+ "🌟 Wonderful! You have completed your poster checklist.":
+ total+" of 6 criteria completed. Keep checking your work!";
+}
+
+showPage(0);
+
+</script>
+
+</body>
+</html>
